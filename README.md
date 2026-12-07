@@ -8,9 +8,12 @@ decided on learning [odin]. I have zero experience with the language.
 To be filled out at the end.
 
 ## Notable Algorithms and Data Structures :snowflake:
-None yet.
+* Matrices - [day 6], part 2, I used some matrix math to calculate coordinates
+  without actually rotating or flipping my grid. [odin]'s built-in support for
+  matrices, in addition to swizzling, made this really nice.
 
 :snowman_with_snow:
 
 [Advent of Code 2026]: https://adventofcode.com/2026
 [odin]: https://odin-lang.org/
+[day 6]: https://github.com/bmatcuk/adventofcode2026/blob/main/day06/part2/part2.odin
