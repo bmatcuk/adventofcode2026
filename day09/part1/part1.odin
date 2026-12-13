@@ -45,34 +45,6 @@ get_tile_neighbor :: proc(board: ^map[Position]rune, pos: Position, cs: ..rune) 
   return '#'
 }
 
-piece_next_to_walls :: proc(a, b: int) -> rune {
-  switch a {
-  case 0: // left wall
-    switch b {
-    case 1: // top wall
-      return 'F'
-    case 2: // right wall
-      return '|'
-    case 3: // bottom wall
-      return 'L'
-    }
-  case 1: // top wall
-    switch b {
-    case 2: // right wall
-      return '7'
-    case 3: // bottom wall
-      return '-'
-    }
-  case 2: // right wall
-    switch b {
-    case 3: // bottom wall
-      return 'J'
-    }
-  }
-  assert(false)
-  return '.'
-}
-
 maybe_fill_tile :: proc(board: ^map[Position]rune, pos: Position, queue: ^[dynamic]Position, neighbors_to_tile: ^map[[4]rune]rune) {
   top := get_tile_neighbor(board, Position{pos.x, pos.y - 1}, 'F', '7', '|')
   right := get_tile_neighbor(board, Position{pos.x + 1, pos.y}, '7', 'J', '-')
